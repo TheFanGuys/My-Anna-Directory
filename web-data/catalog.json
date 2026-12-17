@@ -1,0 +1,11 @@
+{
+  "title_records": 11778243,
+  "distinct_titles": 6300460,
+  "source_shards": 18,
+  "title_block_size": 2048,
+  "title_blocks": 3077,
+  "word_buckets": 256,
+  "search_tokens": 1856109,
+  "source_snapshot": "2023-08-22",
+  "complete_recovered_snapshot": true
+}
