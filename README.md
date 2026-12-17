@@ -12,13 +12,15 @@ This is the full recovered snapshot, not every record from the former live site.
 
 ## Open the directory
 
-After the import succeeds, the static browser interface is `index.html` with `web-data/`. Enable GitHub Pages in Settings → Pages → Source: **GitHub Actions**. Then run the “Publish searchable directory” workflow in Actions (it also starts automatically after a successful import). You can also serve the repository with any static HTTP server. The catalog does not require an API key, an account or a database server.
+[Open the searchable directory on GitHub Pages](https://thefanguys.github.io/My-Anna-Directory/).
+
+**Import completed successfully.** All 18 title shards and the complete static browser index are committed. The generated index contains 3,077 title blocks and 256 token-index buckets. The site can be published from main/root or through the included Pages workflow. The catalog does not require an API key, an account or a database server.
 
 The **Actions** tab shows the import status. The pipeline reconstructs all 18 title-only CSV shards, verifies each against the previously recovered uncompressed CSV's SHA-256 hash, checks the aggregate counts and commits the verified data and browser index. A failed or partial import is not labelled complete.
 
 ## Local advanced search
 
-Once the import completes, clone/download the repository and run `python3 catalog.py`. It builds a local SQLite index the first time and opens the local interface at http://localhost:8765. This is an optional advanced word-prefix and phrase-search mode. Allow a few GB of local disk space. GitHub Pages uses the static interface instead.
+Clone/download the repository and run `python3 catalog.py`. It builds a local SQLite index the first time and opens the local interface at http://localhost:8765. This is an optional advanced word-prefix and phrase-search mode. Allow a few GB of local disk space. GitHub Pages uses the static interface instead.
 
 ## Data source
 
