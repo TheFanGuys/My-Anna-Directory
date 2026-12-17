@@ -1,0 +1,143 @@
+{
+  "source": "https://huggingface.co/datasets/P1ayer-1/annas-archive-index",
+  "source_snapshot_date": "2023-08-22",
+  "scope": "All 18 train Parquet files from the preserved metadata dataset; not the complete former live site. Nonblank title field only.",
+  "source_parquet_files": 18,
+  "downloaded_shards": 18,
+  "title_records": 11778243,
+  "shards": [
+    {
+      "file": "0000.parquet.titles.csv.gz",
+      "title_records": 654469,
+      "bytes": 11509213,
+      "sha256": "2fd2999d300d14e5d1633a5af76810a3adba0631cc53f801a9bbdcb4ef25f237",
+      "csv_sha256": "72088365f00a81b58d2538593ea102447762b7b58bd73560bda202da51b7c46a"
+    },
+    {
+      "file": "0001.parquet.titles.csv.gz",
+      "title_records": 654258,
+      "bytes": 13507145,
+      "sha256": "13910e4d1db93fa9c87809503f813336c2d849ffaa7450a194816ddcd1bbda64",
+      "csv_sha256": "70eb61a173ea7b9c3d6685685ce6a01ce4d802562d7359c41dbe356435159635"
+    },
+    {
+      "file": "0002.parquet.titles.csv.gz",
+      "title_records": 650515,
+      "bytes": 6463395,
+      "sha256": "af1b34967bf3e2c76b7e1f67bbf63225874c605950349b412b11fbc94259a889",
+      "csv_sha256": "c955cae47afa413ed8df6df90ae615b754516025196444efedfab63a50c237ec"
+    },
+    {
+      "file": "0003.parquet.titles.csv.gz",
+      "title_records": 654580,
+      "bytes": 15632739,
+      "sha256": "d41d39c38cbab7893e594bb41d815c338bcc991f408c994efb0003a53e7d3d91",
+      "csv_sha256": "b0610e51f4d0247576495cc8dd58d9593d57700e411eb2135ec93c7be9f83af6"
+    },
+    {
+      "file": "0004.parquet.titles.csv.gz",
+      "title_records": 654604,
+      "bytes": 18250462,
+      "sha256": "fd512cbdadd323139a93a167bcc0344f8759fcb8afdf0a117f114ebb2aa5d89c",
+      "csv_sha256": "5284e4d704335fab33b6e5da41935f9c78eeb379c6c3b07137232b70fb7b3b42"
+    },
+    {
+      "file": "0005.parquet.titles.csv.gz",
+      "title_records": 654620,
+      "bytes": 6045968,
+      "sha256": "a130642a93ebbad181958baf9408ae1e4fbfefe343507241cea29f324eb18ee8",
+      "csv_sha256": "3360709fa9fdf24d408e185eb91fc0237e55f6b4148a592366bd6de296f1c780"
+    },
+    {
+      "file": "0006.parquet.titles.csv.gz",
+      "title_records": 654620,
+      "bytes": 5409877,
+      "sha256": "fd8340ff925c50fd426c4fc84632e95734e340ffaeb00ab224983e3edec3595e",
+      "csv_sha256": "4639c8ea780de2a42ca63b6ec30b1b0bc02c65bdff44c78e7d215fc25878f041"
+    },
+    {
+      "file": "0007.parquet.titles.csv.gz",
+      "title_records": 654620,
+      "bytes": 11182392,
+      "sha256": "11c6ab5ef99b44048170fd683362a8089cb59243b43be191794a5ee52e203450",
+      "csv_sha256": "edc39a3aae814154610bd1b160019e231c92aa49e2047224383facb0598c1d21"
+    },
+    {
+      "file": "0008.parquet.titles.csv.gz",
+      "title_records": 654620,
+      "bytes": 12053445,
+      "sha256": "c0d5c1868fe9a2f027ee264d55bc658937da785239bb623bc4f8a6349e3d6566",
+      "csv_sha256": "d727c9de1692015ef5c9582c8a0bfa45cb54acd520dbd15d8831f7a5b6dd5059"
+    },
+    {
+      "file": "0009.parquet.titles.csv.gz",
+      "title_records": 654620,
+      "bytes": 9526529,
+      "sha256": "256d72c495ad34e92b3998899f68b1047527d12a4a939300daabcfce5233f340",
+      "csv_sha256": "9166ce348c4fcfd09558d53294911e7f2ae5f0202f3d936d2cac99023affcc98"
+    },
+    {
+      "file": "0010.parquet.titles.csv.gz",
+      "title_records": 654620,
+      "bytes": 9552755,
+      "sha256": "8a009b3c391eee044969802adad3932055b5cba57bd644b1ae8af683ca8d5ba7",
+      "csv_sha256": "0fdbfb965410d7a2c25a1539f951070f62251bd8c61cbca3495a27c7c15eb5e8"
+    },
+    {
+      "file": "0011.parquet.titles.csv.gz",
+      "title_records": 654619,
+      "bytes": 9204455,
+      "sha256": "9128e109c84d0d33252886119df93b727a07791e00575b4cb3c739fe78ed77d8",
+      "csv_sha256": "22be01c15c14f994a9c1f6a2ebb05da994d9674d89017333c1d266badebbacba"
+    },
+    {
+      "file": "0012.parquet.titles.csv.gz",
+      "title_records": 654618,
+      "bytes": 9718978,
+      "sha256": "5a8a1c38a36a02b144f6c2e1f099a62219b5c0c4850389a478e86a0fc1d250fe",
+      "csv_sha256": "5479103d406ec16b6d077959b83917ef0f752d32bfcb445e973995ae3e3cb876"
+    },
+    {
+      "file": "0013.parquet.titles.csv.gz",
+      "title_records": 654618,
+      "bytes": 10621766,
+      "sha256": "0ff3bafa05d5e29043c846775aacd9f1b59f4c352a578f61ac805b374e901a58",
+      "csv_sha256": "666e56c8007c3ff5ed808e87ac8fe3d0a43cbe82f6bb96f5ae473e4667cb7cfd"
+    },
+    {
+      "file": "0014.parquet.titles.csv.gz",
+      "title_records": 654619,
+      "bytes": 12066141,
+      "sha256": "073d9d5014de62f2dd598ee89e5379ae211ae63d9daaacc95e4c54525ee8e911",
+      "csv_sha256": "1946993069903a9d2a45b89502763e8743d2bce10095051d4ab07c8f4716c5b7"
+    },
+    {
+      "file": "0015.parquet.titles.csv.gz",
+      "title_records": 654619,
+      "bytes": 12072843,
+      "sha256": "777f2a8b1f3cd90c74fad722ce11933ca05303108a2f67d025f8dceec05a6274",
+      "csv_sha256": "4642d65750108eceae18ab45661fc757a7d64159c61cce07f65932f253e7e4e9"
+    },
+    {
+      "file": "0016.parquet.titles.csv.gz",
+      "title_records": 654619,
+      "bytes": 12051062,
+      "sha256": "d6fa0b2fc3a081f759629a0acc8a120b3152d4c065e3c2b92ab56b4ef48d991e",
+      "csv_sha256": "32fc7275db4d01263ce7c00b04bc2bc6c5617eb47130857a7aeb537bc87c8b4d"
+    },
+    {
+      "file": "0017.parquet.titles.csv.gz",
+      "title_records": 654385,
+      "bytes": 11271846,
+      "sha256": "3a5cd28c6551ede6c2b52bc686c95f489a029c5ba357c79e229f2e9d9db02237",
+      "csv_sha256": "19bfd4c6f1e17b2db206d6e6cf7cc915ce9af2adedd223a517a6fd0e140bf5eb"
+    }
+  ],
+  "distinct_exact_title_strings": 6300460,
+  "duplicate_title_records": 5477783,
+  "source_row_count": 11783153,
+  "omitted_blank_or_missing_title_records": 4910,
+  "verification": "All 18 Parquet downloads matched their published byte lengths; gzip CSV shards independently counted, SHA-256 hashed, and exact distinct strings calculated across all shards.",
+  "source_row_count_basis": "Published source dataset card train num_examples.",
+  "source_revision": "fee9c9df9b41f0a2f3730a6863f3ce3ffd24bc46"
+}

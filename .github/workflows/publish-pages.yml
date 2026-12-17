@@ -1,0 +1,47 @@
+name: Publish searchable directory
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Recover complete title snapshot"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: anna-directory-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check complete snapshot
+        run: |
+          python - <<'PY'
+          import json
+          m=json.load(open('web-data/catalog.json'))
+          assert m['complete_recovered_snapshot']
+          assert m['title_records']==11778243
+          assert m['distinct_titles']==6300460
+          PY
+      - name: Package browser catalog
+        run: |
+          mkdir site
+          cp index.html .nojekyll site/
+          cp -r web-data site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment

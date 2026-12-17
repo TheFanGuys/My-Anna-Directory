@@ -1,0 +1,7 @@
+titles.sqlite
+*.sqlite
+*.sqlite-*
+__pycache__/
+
+web-data.tmp/
+__pycache__/

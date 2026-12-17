@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Book Index</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f4f0;--ink:#242a29;--muted:#747c76;--line:#d9ded7;--accent:#254c3f;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--paper:#141916;--ink:#f2f5ee;--muted:#a3aba4;--line:#38453e;--accent:#8bceae;--card:#1f2923}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:28px 18px 80px}header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3rem);margin:0 0 10px;letter-spacing:-.04em}p{margin:0}.stats{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:14px}.stats strong{color:var(--ink);font-variant-numeric:tabular-nums}form{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}input,button,select{font:inherit;border-radius:8px;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}input{flex:1;min-width:190px}button{cursor:pointer}button.primary{background:var(--accent);color:var(--paper);font-weight:700;border:0}button:disabled{opacity:.45;cursor:default}.resultbar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);margin:12px 0}ol{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}li{padding:13px 16px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}li:last-child{border-bottom:0}.count{margin-left:8px;color:var(--muted);font-size:13px;white-space:nowrap}.pager{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px}small{color:var(--muted)}@media(max-width:500px){select{flex:1}button.primary{flex:1}}
+</style></head><body><main>
+<header><h1>Master Book Index</h1><div class="stats"><span><strong id="unique">—</strong> unique titles</span><span><strong id="total">—</strong> source title records</span><span><strong id="shards">—</strong> imported shards</span></div></header>
+<form id="search"><input id="q" type="search" placeholder="Search book titles…" aria-label="Title search"><select id="mode" aria-label="Search method"><option value="words">All words / prefixes</option><option value="contains">Contains phrase</option><option value="starts">Starts with</option></select><button class="primary">Search</button></form>
+<div class="resultbar"><span id="status" role="status">Loading…</span><button id="copy" type="button" disabled>Copy page</button></div>
+<ol id="results"></ol><div class="pager"><button id="prev" disabled>Previous</button><small id="page">Page 1</small><button id="next" disabled>Next</button></div>
+<p style="margin-top:28px"><small>Bibliographic titles only. Source: preserved 2023 metadata snapshot; not the complete original archive. Identical source title strings are grouped.</small></p>
+</main><script>
+const $=x=>document.getElementById(x), fmt=x=>x.toLocaleString();let page=1,rows=[],more=false,busy=false;
+async function stats(){const x=await fetch('/api/stats').then(r=>r.json());$('unique').textContent=fmt(x.unique_titles);$('total').textContent=fmt(x.records);$('shards').textContent=fmt(x.shards)}
+let activeQuery='',activeMode='words',seq=0;
+async function load(p){let id=++seq;busy=true;$('status').textContent='Searching…';$('prev').disabled=$('next').disabled=$('copy').disabled=true;
+try{let url='/api/search?'+new URLSearchParams({q:activeQuery,mode:activeMode,page:p});let r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);let d=await r.json();if(id!==seq)return;
+page=d.page;rows=d.titles;more=d.has_more;$('results').replaceChildren();for(let x of rows){let li=document.createElement('li');li.textContent=x.title;if(x.occurrences>1){let s=document.createElement('span');s.className='count';s.textContent=fmt(x.occurrences)+' records';li.append(s)}$('results').append(li)}
+$('status').textContent=rows.length?fmt((page-1)*50+1)+'–'+fmt((page-1)*50+rows.length)+(more?' · more results':''):'No matching titles';$('page').textContent='Page '+fmt(page);$('prev').disabled=page===1;$('next').disabled=!more;$('copy').disabled=!rows.length;
+}catch(e){if(id===seq){$('status').textContent='Search unavailable. Confirm the catalog server is running.';$('prev').disabled=page===1;$('next').disabled=!more;$('copy').disabled=!rows.length}}finally{if(id===seq)busy=false}}
+$('search').addEventListener('submit',e=>{e.preventDefault();activeQuery=$('q').value;activeMode=$('mode').value;load(1)});$('prev').onclick=()=>load(page-1);$('next').onclick=()=>load(page+1);$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(rows.map(x=>x.title).join('\n'));$('status').textContent='Page copied'}catch(e){$('status').textContent='Clipboard unavailable in this browser'}};stats().catch(()=>{$('status').textContent='Index unavailable'});load(1);
+</script></body></html>
