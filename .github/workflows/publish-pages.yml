@@ -2,7 +2,7 @@ name: Publish searchable directory
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Recover complete title snapshot"]
+    workflows: ["Recover complete title snapshot", "Recover file-level metadata"]
     types: [completed]
 
 permissions:
