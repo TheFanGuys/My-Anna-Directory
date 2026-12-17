@@ -1,28 +1,29 @@
 # My Anna Directory
 
-Title-only searchable catalog from the recovered August 2023 metadata snapshot.
+Searchable 2023 metadata snapshot, not a copy of the original book files.
 
-| Verified source data | Count |
+[Open the live directory](https://thefanguys.github.io/My-Anna-Directory/) · [Import progress](https://github.com/TheFanGuys/My-Anna-Directory/actions)
+
+| Verified title snapshot | Count |
 |---|---:|
 | Nonblank title records | 11,778,243 |
 | Distinct exact title strings | 6,300,460 |
 | Source Parquet files | 18 |
 
-This is the full recovered snapshot, not every record from the former live site. No actual book files, download links or hashes of books are included. Titles alone are preserved; duplicates are grouped for search.
+## Original file records upgrade
 
-## Open the directory
+The **Recover file-level metadata** Actions workflow downloads all 18 metadata shards, joins each source record to its existing exact title, verifies every per-title count, and generates compressed edition blocks and author/year/language/format filter indexes. The existing title site remains available while the job runs. The file metadata is ready only when `web-data/editions/manifest.json` has `complete: true` and lists all 11,778,243 source records.
 
-[Open the searchable directory on GitHub Pages](https://thefanguys.github.io/My-Anna-Directory/).
+The edition data includes original source IDs, author, publisher, year, language, file format, reported/actual size, original or reported MD5, recorded cover URL, edition, pages, series, volume and the historical availability flag. Source IDs and hashes identify historical files; they are not download URLs. Long descriptions and torrent retrieval references are not imported. Filter results are title groups, potentially with multiple source editions.
 
-**Import completed successfully.** All 18 title shards and the complete static browser index are committed. The generated index contains 3,077 title blocks and 256 token-index buckets. The site can be published from main/root or through the included Pages workflow. The catalog does not require an API key, an account or a database server.
+The importer separately matches Project Gutenberg's public catalog by normalized title and author and uses its official RDF catalog to identify actual published HTML, EPUB and plain-text URLs for explicitly public-domain works. These links refer to the authorized copy, not necessarily the same source edition or byte-identical file. They may change as Gutenberg updates its files. The browser labels independent catalog searches separately. No original book contents are mirrored.
 
-The **Actions** tab shows the import status. The pipeline reconstructs all 18 title-only CSV shards, verifies each against the previously recovered uncompressed CSV's SHA-256 hash, checks the aggregate counts and commits the verified data and browser index. A failed or partial import is not labelled complete.
+## Data sources
 
-## Local advanced search
+- [Recovered 2023 snapshot](https://huggingface.co/datasets/P1ayer-1/annas-archive-index), revision `fee9c9df9b41f0a2f3730a6863f3ce3ffd24bc46`. The source manifest records title counts and checksums. This is not verified as representing the entire former live archive.
+- [Project Gutenberg official offline catalogs](https://www.gutenberg.org/ebooks/offline_catalogs).
+- The rights to republish the original metadata compilation have not been independently reviewed.
 
-Clone/download the repository and run `python3 catalog.py`. It builds a local SQLite index the first time and opens the local interface at http://localhost:8765. This is an optional advanced word-prefix and phrase-search mode. Allow a few GB of local disk space. GitHub Pages uses the static interface instead.
+## Local search
 
-## Data source
-
-[P1ayer-1/annas-archive-index](https://huggingface.co/datasets/P1ayer-1/annas-archive-index), August 22, 2023, revision `fee9c9df9b41f0a2f3730a6863f3ce3ffd24bc46`. The source manifest records verified title counts and checksums. The snapshot has not been verified as representing the entire original archive. The rights to republish the underlying metadata compilation have not been independently reviewed; this repository contains bibliographic title strings only.
-
+`python3 catalog.py` builds the optional original title-only SQLite index. The web app is served via GitHub Pages and needs no account or API key.
