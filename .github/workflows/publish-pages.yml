@@ -37,7 +37,7 @@ jobs:
       - name: Package browser catalog
         run: |
           mkdir site
-          cp index.html .nojekyll site/
+          cp index.html jew-selection.html .nojekyll site/
           cp -r web-data site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
